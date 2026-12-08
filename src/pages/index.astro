@@ -4,7 +4,7 @@ import Divider from '../components/Divider.astro';
 import { getCollection } from 'astro:content';
 import ProjectCard from '../components/ProjectCard.astro';
 import { Image } from 'astro:assets';
-import folkDance from '../assets/folk-dance-portrait.png';
+import folkDance from '../assets/folk-dance.png';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
@@ -42,12 +42,12 @@ const jobs = [
     <figure class="portrait">
       <Image
         src={folkDance}
-        alt="Bertram Nocon performing a Polish folk dance on stage in traditional costume"
-        widths={[240, 320]}
-        sizes="(max-width: 760px) 60vw, 18rem"
+        alt="Bertram Nocon (right) and his dance partner performing a Polish folk dance on stage in traditional costume"
+        widths={[320, 636]}
+        sizes="(max-width: 760px) 85vw, 22rem"
         loading="eager"
       />
-      <figcaption>Polish folk dancer by night</figcaption>
+      <figcaption>Polish folk dancer by night <span class="who">(me, right)</span></figcaption>
     </figure>
     <div class="hero-content">
       <h1>Bertram Nocon</h1>
@@ -361,7 +361,7 @@ const jobs = [
 
 .portrait {
   flex: 0 0 auto;
-  width: min(18rem, 60vw);
+  width: min(22rem, 85vw);
   margin: 0;
   padding: 0.6rem 0.6rem 0;
   background: var(--surface);
@@ -390,6 +390,10 @@ const jobs = [
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+.portrait .who {
+  color: var(--accent);
+  white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait,

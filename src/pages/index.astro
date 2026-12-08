@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Divider from '../components/Divider.astro';
 import { getCollection } from 'astro:content';
 import ProjectCard from '../components/ProjectCard.astro';
+import { Image } from 'astro:assets';
+import folkDance from '../assets/folk-dance.png';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
@@ -81,6 +83,19 @@ const jobs = [
   <div class="board">
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>
+</section>
+<section id="off-the-clock">
+  <h2>Off the Clock</h2>
+  <Divider />
+  <figure class="portrait">
+    <Image
+      src={folkDance}
+      alt="Polish folk dancers performing on stage in traditional costume"
+      widths={[320, 636]}
+      sizes="(max-width: 480px) 90vw, 28rem"
+    />
+    <figcaption>Polish folk dancer by night</figcaption>
+  </figure>
 </section>
 </BaseLayout>
 <style>
@@ -332,5 +347,45 @@ const jobs = [
     padding: 2rem 1rem;
     border-width: 4px;
   }
+}
+/* ---- Off the clock: framed portrait ---- */
+#off-the-clock h2 {
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.portrait {
+  width: min(28rem, 100%);
+  margin: 2rem auto 0;
+  padding: 0.75rem 0.75rem 0;
+  background: var(--surface);
+  border: 1px solid rgb(224 160 67 / 0.5);
+  border-radius: 6px;
+  box-shadow: 0 0 24px rgb(224 160 67 / 0.15);
+  transform: rotate(-1deg);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.portrait:hover {
+  transform: rotate(0deg);
+  box-shadow: 0 0 32px rgb(224 160 67 / 0.3);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.portrait figcaption {
+  padding: 0.75rem 0 0.9rem;
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait,
+  .portrait:hover { transform: none; transition: none; }
 }
 </style>

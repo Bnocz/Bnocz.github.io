@@ -4,7 +4,7 @@ import Divider from '../components/Divider.astro';
 import { getCollection } from 'astro:content';
 import ProjectCard from '../components/ProjectCard.astro';
 import { Image } from 'astro:assets';
-import folkDance from '../assets/folk-dance.png';
+import folkDance from '../assets/folk-dance-portrait.png';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order
@@ -38,6 +38,17 @@ const jobs = [
       {Array.from({ length: 12 }, (_, i) => <span style={`--i: ${i}`}></span>)}
     </div>
 
+    <div class="hero-inner">
+    <figure class="portrait">
+      <Image
+        src={folkDance}
+        alt="Bertram Nocon performing a Polish folk dance on stage in traditional costume"
+        widths={[240, 320]}
+        sizes="(max-width: 760px) 60vw, 18rem"
+        loading="eager"
+      />
+      <figcaption>Polish folk dancer by night</figcaption>
+    </figure>
     <div class="hero-content">
       <h1>Bertram Nocon</h1>
       <div class="divider" aria-hidden="true"><span>◆</span></div>
@@ -49,6 +60,7 @@ const jobs = [
         <li><a href="https://linkedin.com/in/berby">LinkedIn</a></li>
         <li><a href="mailto:BertNocon2@gmail.com">Email</a></li>
       </ul>
+    </div>
     </div>
   </section>
   <section id="experience">
@@ -83,19 +95,6 @@ const jobs = [
   <div class="board">
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>
-</section>
-<section id="off-the-clock">
-  <h2>Off the Clock</h2>
-  <Divider />
-  <figure class="portrait">
-    <Image
-      src={folkDance}
-      alt="Polish folk dancers performing on stage in traditional costume"
-      widths={[320, 636]}
-      sizes="(max-width: 480px) 90vw, 28rem"
-    />
-    <figcaption>Polish folk dancer by night</figcaption>
-  </figure>
 </section>
 </BaseLayout>
 <style>
@@ -348,26 +347,34 @@ const jobs = [
     border-width: 4px;
   }
 }
-/* ---- Off the clock: framed portrait ---- */
-#off-the-clock h2 {
-  text-align: center;
-  margin-bottom: 0;
+/* ---- Hero portrait ---- */
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding: 2rem 1rem;
+}
+@media (max-width: 760px) {
+  .hero-inner { flex-direction: column; gap: 1.5rem; }
 }
 
 .portrait {
-  width: min(28rem, 100%);
-  margin: 2rem auto 0;
-  padding: 0.75rem 0.75rem 0;
+  flex: 0 0 auto;
+  width: min(18rem, 60vw);
+  margin: 0;
+  padding: 0.6rem 0.6rem 0;
   background: var(--surface);
   border: 1px solid rgb(224 160 67 / 0.5);
   border-radius: 6px;
-  box-shadow: 0 0 24px rgb(224 160 67 / 0.15);
-  transform: rotate(-1deg);
+  box-shadow: 0 0 28px rgb(224 160 67 / 0.2);
+  transform: rotate(-2deg);
   transition: transform 0.25s, box-shadow 0.25s;
+  animation: fade-up 0.8s ease-out both;
 }
 .portrait:hover {
   transform: rotate(0deg);
-  box-shadow: 0 0 32px rgb(224 160 67 / 0.3);
+  box-shadow: 0 0 36px rgb(224 160 67 / 0.35);
 }
 .portrait img {
   display: block;
@@ -376,16 +383,16 @@ const jobs = [
   border-radius: 3px;
 }
 .portrait figcaption {
-  padding: 0.75rem 0 0.9rem;
+  padding: 0.6rem 0 0.75rem;
   text-align: center;
   color: var(--muted);
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait,
-  .portrait:hover { transform: none; transition: none; }
+  .portrait:hover { transform: none; transition: none; animation: none; }
 }
 </style>
